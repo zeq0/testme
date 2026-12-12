@@ -170,10 +170,10 @@ function pollReport(e, id, s) {
     <div style="text-align:center;font-size:11px;color:#777;margin-top:22px;border-top:1px solid #d9dde6;padding-top:8px">${T("وثيقة صادرة إلكترونياً من")} ${esc(UNI.name)} ${T("بتاريخ")} ${dt} — ${T("أُصدرت بواسطة")} ${esc(who)}</div></div>`;
 }
 
-const shareRow = (e, id, take) => `<div class="row" style="margin-bottom:16px"><a class="btn" href="#/exam/${id}">${take}</a><button class="ghost" id="sh">${T("نسخ الرابط")}</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e.title + ' ' + base() + '#/exam/' + id)}">${T("واتساب")}</a><button class="ghost" id="qr">QR</button><button class="ghost" id="pdf">${T("تصدير")} PDF</button></div><div id="qrbox" style="margin-bottom:14px"></div>`;
+const shareRow = (e, id, take) => `<div class="row" style="margin-bottom:16px"><a class="btn" href="#/exam/${id}">${take}</a><button class="ghost" id="sh">${T("نسخ الرابط")}</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(e.title + ' ' + location.origin + '/s/' + id)}">${T("واتساب")}</a><button class="ghost" id="qr">QR</button><button class="ghost" id="pdf">${T("تصدير")} PDF</button></div><div id="qrbox" style="margin-bottom:14px"></div>`;
 function bindShare(id) {
   $('#sh').onclick = () => share(id);
-  $('#qr').onclick = () => { const b = $('#qrbox'); if (b.firstChild) { b.innerHTML = ''; b.className = ''; return; } b.className = 'card'; b.style.textAlign = 'center'; b.style.display = 'flex'; b.style.justifyContent = 'center'; new QRCode(b, { text: base() + '#/exam/' + id, width: 180, height: 180 }); };
+  $('#qr').onclick = () => { const b = $('#qrbox'); if (b.firstChild) { b.innerHTML = ''; b.className = ''; return; } b.className = 'card'; b.style.textAlign = 'center'; b.style.display = 'flex'; b.style.justifyContent = 'center'; new QRCode(b, { text: location.origin + '/s/' + id, width: 180, height: 180 }); };
 }
 
 async function pickBank(cb) {
@@ -278,7 +278,7 @@ async function homeView() {
 }
 
 async function share(id) {
-  const url = base() + '#/exam/' + id;
+  const url = location.origin + '/s/' + id;
   if (navigator.share) { try { await navigator.share({ title: (T('امتحان')), url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   try { await navigator.clipboard.writeText(url); alert((T('تم نسخ الرابط:') + '\n') + url); } catch (e) { prompt((T('انسخ الرابط:')), url); }
 }
