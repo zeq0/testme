@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="منصة جامعية لإنشاء الامتحانات ومشاركتها وتتبع النتائج بسهولة.">
+<meta name="theme-color" content="#0a1f3d">
+<title>امتحاني — أنشئ امتحاناً وشاركه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Crimson+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!-- ================= 📢 أماكن أكواد الإعلانات =================
+  الصق كود الإعلان (HTML أو <script> كما يعطيك مزوّد الإعلانات مثل Google AdSense)
+  بين وسمي <template> ... </template> المناسب. اتركه فارغاً لإيقاف الإعلان في ذلك المكان.
+  ملاحظة: Google AdSense يتطلب أن يعمل الموقع على نطاقك الخاص بعد الموافقة على حسابك.
+============================================================== -->
+<template id="ad-start"></template>     <!-- قبل بدء الامتحان/الاستطلاع -->
+<template id="ad-question"></template>  <!-- أثناء الحل (فوق كل سؤال) -->
+<template id="ad-result"></template>    <!-- بعد التسليم -->
+<div class="shell">
+<aside id="side"><div class="row sp" style="margin-bottom:16px"><a class="logo brand" href="#/"></a><button class="ghost" id="cls" aria-label="إغلاق">✕</button></div><nav id="nav"></nav><div id="sfoot" style="margin-top:auto;padding-top:16px"></div></aside>
+<div class="content">
+<header class="top"><button class="ghost" id="menu" aria-label="القائمة">☰</button><a class="logo brand" href="#/"></a></header>
+<main id="app"></main>
+<footer><div class="fgrid">
+<div><div class="logo brand"></div><p class="mute" style="max-width:300px">منصة لإنشاء الامتحانات ومشاركتها وتتبّع النتائج بسهولة.</p></div>
+<div><strong>روابط سريعة</strong><a href="#/">الرئيسية</a><a href="#/new">إنشاء امتحان</a><a href="#/account">حسابي</a></div>
+<div><strong>المميزات</strong><span class="mute" style="display:block">الحل بلا تسجيل</span><span class="mute" style="display:block">استيراد من PDF</span><span class="mute" style="display:block">التقارير والمشاركة السريعة</span></div>
+</div><div class="copy">© <span id="yr"></span> <span class="un"></span> — جميع الحقوق محفوظة</div></footer>
+</div></div>
+<script src="js/app.js"></script>
+</body>
+</html>
