@@ -3,7 +3,7 @@ let lang = 'ar'; try { lang = localStorage.getItem('lang') || 'ar'; } catch (e) 
 if (lang !== 'ar' && !DICT[lang]) lang = 'ar';
 const T = s => (DICT[lang] && DICT[lang][s]) || s;
 // ✏️ عدّل اسم الجامعة هنا
-const UNI = { name: 'اسم الجامعة', sub: 'منصة الاختبارات الإلكترونية' };
+const UNI = { name: 'quizo', sub: 'منصة الاختبارات الإلكترونية' };
 // 📢 أكواد الإعلانات توضع في وسوم <template> أعلى الصفحة (انظر التعليق قرب <body>)
 const adCode = k => (document.getElementById('ad-' + k)?.innerHTML || '').trim();
 const SUPABASE_URL = "https://dkeiemexsezjrrbdiegg.supabase.co";
