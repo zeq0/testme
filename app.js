@@ -94,7 +94,15 @@ function authView() {
       <button id="go" style="width:100%">${signup ? (T('إنشاء الحساب')) : (T('دخول'))}</button>
       <p style="text-align:center;margin:14px 0 0"><a href="#" id="sw" style="color:var(--pri)">${signup ? (T('لدي حساب بالفعل')) : (T('ليس لدي حساب؟ أنشئ واحداً'))}</a></p></div>`;
     $('#sw').onclick = e => { e.preventDefault(); signup = !signup; draw(); };
-    $('#g').onclick = () => sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: base() } });
+    $('#g').onclick = async () => {
+      const b = $('#g'); b.disabled = true;
+      try {
+        const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: base(), queryParams: { prompt: 'select_account' } } });
+        if (error) throw error;
+      } catch (err) {
+        draw('تعذّر الدخول عبر Google: ' + (err && err.message ? err.message : err));
+      }
+    };
     $('#go').onclick = async () => {
       const email = $('#em').value.replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '').toLowerCase(), password = $('#pw').value;
       const username = signup ? $('#un').value.trim() : '';
