@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/s/:id", "destination": "/api/s?id=:id" }
+    { "source": "/s/:id", "destination": "/api/s?id=:id" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" }
   ]
 }
