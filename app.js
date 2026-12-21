@@ -280,24 +280,36 @@ async function homeView() {
   const A = at || [], cnt = id => { const a = A.filter(x => x.exam_id === id); return [a.length, a.filter(x => x.passed).length]; };
   const { data: rs } = ids.length ? await sb.from('survey_responses').select('exam_id').in('exam_id', ids) : { data: [] }; const RS = rs || [];
   const rate = A.length ? Math.round(A.filter(x => x.passed).length / A.length * 100) : 0;
-  app.innerHTML = `<div class="row sp" style="margin-bottom:16px"><div><h1 style="margin:0">${T("لوحة التحكم")}</h1><span class="mute">${T("أهلاً")} ${esc(uname(user))}</span></div><a class="btn" href="#/new">＋ ${T("إنشاء امتحان")}</a></div>
+  app.innerHTML = `<div class="row sp" style="margin-bottom:18px"><div><h1 style="margin:0">${T("لوحة التحكم")}</h1><span class="mute">${T("أهلاً")} ${esc(uname(user))}</span></div><a class="btn" href="#/new">＋ ${T("إنشاء امتحان")}</a></div>
     <div class="grid3"><div class="card stat" style="margin:0"><b>${ex.length}</b><span class="mute">${T("امتحاناتي")}</span></div>
     <div class="card stat" style="margin:0"><b>${A.length}</b><span class="mute">${T("إجمالي المحاولات")}</span></div>
     <div class="card stat" style="margin:0"><b>${rate}%</b><span class="mute">${T("نسبة النجاح")}</span></div></div>
-    <input id="sr" type="text" placeholder="${T("ابحث في امتحاناتك…")}" style="margin-top:18px"><div class="exgrid" id="eg"></div>`;
+    <div class="quick-actions">
+      <a class="quick-action" href="#/new"><span class="qa-icon">＋</span><span>${T("إنشاء امتحان")}</span></a>
+      <a class="quick-action" href="#/bank"><span class="qa-icon">📚</span><span>${T("بنك الأسئلة")}</span></a>
+      <a class="quick-action" href="#/account"><span class="qa-icon">👤</span><span>${T("حسابي")}</span></a>
+    </div>
+    <div class="row sp" style="margin:18px 0 10px"><h2 style="margin:0">${T("امتحاناتي")}</h2><span class="mute">${ex.length} ${T("امتحان")}</span></div>
+    <div class="dashboard-tools"><input id="sr" type="text" placeholder="${T("ابحث في امتحاناتك…")}" aria-label="${T("ابحث في امتحاناتك…")}">
+      <select id="sort" aria-label="ترتيب الامتحانات"><option value="new">${T("الأحدث")}</option><option value="popular">${T("الأكثر حلاً")}</option><option value="old">الأقدم</option></select></div>
+    <div class="exgrid" id="eg"></div>`;
   const card = e => { const [n, p] = cnt(e.id), c = e.opts?.cover;
-    return `<div class="card">${c ? `<img class="cover" style="height:120px;margin:0" src="${esc(c)}" alt="" onerror="this.style.display='none'">` : ''}
+    return `<div class="card">${c ? `<img class="cover" style="height:120px;margin:0" src="${esc(c)}" alt="" loading="lazy" onerror="this.style.display='none'">` : ''}
       <div><h2>${esc(e.title)}</h2>${e.opts?.type === 'poll' ? ('<span class="badge" style="background:var(--pri);color:#fff">' + T('استطلاع') + '</span> ') : ''}<span class="mute">${e.opts?.type === 'poll' ? `${e.questions.length} ${T("سؤال")} · ${RS.filter(x => x.exam_id === e.id).length} ${T("مشاركات")}` : `${e.questions.length} ${T("سؤال")} · ${n} ${T("محاولة")} · ${p} ${T("ناجح")}`}</span></div>
       <div class="row"><a class="btn" href="#/board/${e.id}">${T("النتائج")}</a><button class="ghost" data-share="${e.id}">${T("مشاركة")}</button><a class="btn ghost" href="#/exam/${e.id}">${T("فتح")}</a><button class="danger" data-del="${e.id}">${T("حذف")}</button></div></div>`; };
-  const draw = q => {
-    const f = ex.filter(e => e.title.toLowerCase().includes(q.trim().toLowerCase()));
+  const draw = () => {
+    const q = $('#sr').value.trim().toLowerCase(), mode = $('#sort').value;
+    const f = ex.filter(e => (e.title + ' ' + (e.opts?.course || '') + ' ' + (e.opts?.owner || '')).toLowerCase().includes(q));
+    if (mode === 'popular') f.sort((a, b) => cnt(b.id)[0] - cnt(a.id)[0]);
+    else if (mode === 'old') f.sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+    else f.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
     $('#eg').innerHTML = f.map(card).join('') || `<div class="card" style="grid-column:1/-1;text-align:center">${ex.length ? (T('لا نتائج مطابقة.')) : (T('لا توجد امتحانات بعد. اضغط «إنشاء امتحان» للبدء.'))}</div>`;
     app.querySelectorAll('[data-share]').forEach(b => b.onclick = () => share(b.dataset.share));
     app.querySelectorAll('[data-del]').forEach(b => b.onclick = async () => {
       if (confirm((T('حذف الامتحان ونتائجه نهائياً؟')))) { await sb.from('exams').delete().eq('id', b.dataset.del); homeView(); }
     });
   };
-  $('#sr').oninput = e => draw(e.target.value); draw('');
+  $('#sr').oninput = draw; $('#sort').onchange = draw; draw();
 }
 
 async function share(id) {
