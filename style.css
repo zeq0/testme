@@ -768,3 +768,5 @@ footer a:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+.skip-link{position:fixed;top:10px;inset-inline-start:10px;z-index:1000;padding:10px 16px;border-radius:10px;background:var(--pri);color:#fff;transform:translateY(-160%);text-decoration:none;font-weight:700}.skip-link:focus{transform:translateY(0)}
