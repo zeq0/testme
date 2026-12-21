@@ -4,7 +4,7 @@
 <meta charset="utf-8">
   <meta name="google-site-verification" content="ipH0786_hGbenm606D0KZ_dKDLvYaE69PO1NT7kg1ac" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="منصة جامعية لإنشاء الامتحانات ومشاركتها وتتبع النتائج بسهولة.">
+<meta name="description" content="TestMe — منصة اختبارات جامعية حديثة لإنشاء الامتحانات، حلّها من الهاتف، ومتابعة النتائج والتقارير بسهولة.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://testme-pearl.vercel.app/">
 <meta property="og:url" content="https://testme-pearl.vercel.app/">
@@ -16,8 +16,8 @@
 <meta property="og:description" content="منصة جامعية لإنشاء الامتحانات ومشاركتها وتتبع النتائج بسهولة.">
 <meta property="og:image" content="https://testme-pearl.vercel.app/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0a1f3d">
-<title>امتحاني — أنشئ امتحاناً وشاركه</title>
+<meta name="theme-color" content="#3156d9">
+<title>TestMe | امتحاني — منصة الاختبارات الذكية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:wght@400;700&family=Crimson+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -28,6 +28,7 @@
   <meta name="google-site-verification" content="ipH0786_hGbenm606D0KZ_dKDLvYaE69PO1NT7kg1ac" />
 </head>
 <body>
+<a class="skip-link" href="#app">تجاوز إلى المحتوى</a>
 <!-- ================= 📢 أماكن أكواد الإعلانات =================
   الصق كود الإعلان (HTML أو <script> كما يعطيك مزوّد الإعلانات مثل Google AdSense)
   بين وسمي <template> ... </template> المناسب. اتركه فارغاً لإيقاف الإعلان في ذلك المكان.
@@ -37,10 +38,10 @@
 <template id="ad-question"></template>  <!-- أثناء الحل (فوق كل سؤال) -->
 <template id="ad-result"></template>    <!-- بعد التسليم -->
 <div class="shell">
-<aside id="side"><div class="row sp" style="margin-bottom:16px"><a class="logo brand" href="#/"></a><button class="ghost" id="cls" aria-label="إغلاق">✕</button></div><nav id="nav"></nav><div id="sfoot" style="margin-top:auto;padding-top:16px"></div></aside>
+<aside id="side" aria-label="التنقل الرئيسي"><div class="row sp" style="margin-bottom:16px"><a class="logo brand" href="#/"></a><button class="ghost" id="cls" aria-label="إغلاق">✕</button></div><nav id="nav" aria-label="القائمة الرئيسية"></nav><div id="sfoot" style="margin-top:auto;padding-top:16px"></div></aside>
 <div class="content">
-<header class="top"><button class="ghost" id="menu" aria-label="القائمة">☰</button><a class="logo brand" href="#/"></a></header>
-<main id="app"></main>
+<header class="top" aria-label="شريط التنقل"><button class="ghost" id="menu" aria-label="القائمة">☰</button><a class="logo brand" href="#/"></a></header>
+<main id="app" tabindex="-1"></main>
 <noscript><div style="padding:24px;max-width:720px;margin:auto"><h1>امتحاني — منصة الامتحانات الإلكترونية</h1><p>أنشئ امتحاناً أو استطلاعاً، شاركه برابط أو رمز QR، واحصل على النتائج والشهادات فوراً. يتطلب الموقع تفعيل JavaScript.</p></div></noscript>
 <footer><div class="fgrid">
 <div><div class="logo brand"></div><p class="mute" style="max-width:300px">منصة لإنشاء الامتحانات ومشاركتها وتتبّع النتائج بسهولة.</p></div>
